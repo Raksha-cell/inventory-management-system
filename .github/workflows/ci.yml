@@ -1,15 +1,13 @@
+
 name: CI/CD Pipeline
 
 on:
   push:
-    branches: [ "main", "master" ]
+    branches: ["main", "master"]
   pull_request:
-    branches: [ "main", "master" ]
+    branches: ["main", "master"]
 
 jobs:
-  # ============================================================
-  # Job 1: Build, Unit & Integration Tests
-  # ============================================================
   build-and-test:
     name: Build & Test (Java 17)
     runs-on: ubuntu-latest
@@ -18,8 +16,8 @@ jobs:
       - name: Checkout Source Code
         uses: actions/checkout@v4
 
-      - name: Set up JDK 17 (Eclipse Temurin)
-        uses: actions/setup-java@v4
+      - name: Set up JDK 17
+        uses: actions/setup-java@v5
         with:
           java-version: '17'
           distribution: 'temurin'
@@ -56,9 +54,6 @@ jobs:
           name: surefire-test-reports
           path: '**/target/surefire-reports/'
 
-  # ============================================================
-  # Job 2: Docker Build Verification
-  # ============================================================
   docker-build:
     name: Docker Build Verification
     needs: build-and-test
@@ -77,9 +72,7 @@ jobs:
             docker build -t ims-application:latest ./ims
           else
             docker build -t ims-application:latest .
-          fi
 
-  # Job 3: Trivy Security Scan
   trivy-scan:
     name: Trivy Security Scan
     runs-on: ubuntu-latest
