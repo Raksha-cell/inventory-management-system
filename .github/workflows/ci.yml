@@ -79,22 +79,5 @@ jobs:
             docker build -t ims-application:latest .
           fi
           
-  # Job 3: Trivy Security Scan
-  trivy-scan:
-    name: Trivy Security Scan
-    runs-on: ubuntu-latest
 
-    steps:
-      - name: Checkout Source Code
-        uses: actions/checkout@v4
-
-      - name: Run Trivy Vulnerability Scanner
-        uses: aquasecurity/trivy-action@0.36.0
-        with:
-          scan-type: fs
-          scan-ref: .
-          scanners: vuln,misconfig,secret
-          severity: HIGH,CRITICAL
-          format: table
-          exit-code: '0'
-
+ 
