@@ -10,7 +10,7 @@ COPY pom.xml mvnw ./
 COPY .mvn .mvn
 
 # Download dependencies offline (speeds up repeated builds)
-RUN sed -i 's/\r$//' ./mvnw && chmod +x ./mvnw && ./mvnw dependency:go-offline -B
+RUN sed -i 's/\r$//' ./mvnw && chmod +x ./mvnw && ./mvnw -B dependency:go-offline
 
 # Copy application source code
 COPY src src
