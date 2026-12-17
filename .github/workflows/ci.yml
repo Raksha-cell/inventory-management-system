@@ -8,6 +8,8 @@ on:
     branches: ["main", "master"]
 
 jobs:
+
+  # Job 1: Build and Test
   build-and-test:
     name: Build & Test (Java 17)
     runs-on: ubuntu-latest
@@ -54,6 +56,7 @@ jobs:
           name: surefire-test-reports
           path: '**/target/surefire-reports/'
 
+  # Job 2: Docker Build Verification
   docker-build:
     name: Docker Build Verification
     needs: build-and-test
@@ -72,7 +75,9 @@ jobs:
             docker build -t ims-application:latest ./ims
           else
             docker build -t ims-application:latest .
+          fi
 
+  # Job 3: Trivy Security Scan
   trivy-scan:
     name: Trivy Security Scan
     runs-on: ubuntu-latest
@@ -82,7 +87,7 @@ jobs:
         uses: actions/checkout@v4
 
       - name: Run Trivy Vulnerability Scanner
-        uses: aquasecurity/trivy-action@0.36.0
+        uses: aquasecurity/trivy-action@v0.36.0
         with:
           scan-type: fs
           scan-ref: .
